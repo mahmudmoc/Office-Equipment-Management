@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>অফিস সরঞ্জাম ব্যবস্থাপনা পদ্ধতি — ডিজিটাল রূপান্তর প্রস্তাবনা</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@500;700;900&family=Noto+Sans+Bengali:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3F1E6;
+    --paper-2:#EAE6D6;
+    --ink:#181C19;
+    --ink-soft:#4A4E47;
+    --highway:#0E5132;
+    --highway-deep:#0A3B25;
+    --sign-yellow:#F2B705;
+    --line-gray:#CFC9B4;
+    --white:#FBFAF5;
+    --font-display:'Noto Serif Bengali', serif;
+    --font-body:'Noto Sans Bengali', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:var(--highway-deep);
+    color:var(--white);
+    padding:64px 0 56px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    left:0; right:0; top:50%;
+    height:6px;
+    transform:translateY(-50%);
+    background-image:repeating-linear-gradient(90deg, var(--sign-yellow) 0 40px, transparent 40px 76px);
+    opacity:.85;
+  }
+  .hero-inner{position:relative;z-index:1;}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--sign-yellow);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px;height:26px;
+    border:2px solid var(--sign-yellow);
+    border-radius:3px;
+    display:inline-block;
+    background:
+      linear-gradient(var(--sign-yellow),var(--sign-yellow)) center/2px 14px no-repeat,
+      linear-gradient(var(--sign-yellow),var(--sign-yellow)) center/14px 2px no-repeat;
+    background-position:center;
+    transform:rotate(45deg);
+  }
+  .hero h1{
+    font-family:var(--font-display);
+    font-weight:900;
+    font-size:clamp(32px,5vw,52px);
+    line-height:1.2;
+    margin:0 0 14px;
+    max-width:15ch;
+  }
+  .hero p.sub{
+    font-size:17px;
+    color:#D9D6C4;
+    max-width:52ch;
+    margin:0 0 34px;
+  }
+  .presenter-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:28px;
+    border-top:1px solid rgba(255,255,255,.18);
+    padding-top:22px;
+  }
+  .presenter-row div{font-family:var(--font-mono);font-size:13px;color:#B9B6A4;}
+  .presenter-row strong{
+    display:block;
+    font-family:var(--font-body);
+    font-size:15.5px;
+    color:var(--white);
+    font-weight:600;
+    margin-top:3px;
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section.card-section{padding:52px 0;}
+  section.card-section + section.card-section{border-top:1px solid var(--line-gray);}
+  .sec-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:22px;
+  }
+  .sec-tag{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:.08em;
+    color:var(--highway);
+    background:rgba(14,81,50,.09);
+    border:1px solid rgba(14,81,50,.25);
+    padding:3px 9px;
+    border-radius:4px;
+    white-space:nowrap;
+  }
+  .sec-head h2{
+    font-family:var(--font-display);
+    font-size:clamp(21px,2.6vw,27px);
+    font-weight:700;
+    margin:0;
+    color:var(--ink);
+  }
+  .sec-body p{font-size:16px;color:var(--ink-soft);max-width:70ch;}
+
+  /* ---------- TWO-UP GRID (challenge / theory) ---------- */
+  .two-up{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0;
+    border:1px solid var(--line-gray);
+    border-radius:8px;
+    overflow:hidden;
+    background:var(--white);
+  }
+  .two-up > div{padding:30px;}
+  .two-up > div:first-child{border-right:1px solid var(--line-gray);}
+  @media (max-width:720px){
+    .two-up{grid-template-columns:1fr;}
+    .two-up > div:first-child{border-right:none;border-bottom:1px solid var(--line-gray);}
+  }
+
+  /* ---------- ROUTE / ROADMAP (signature element) ---------- */
+  .route{position:relative;padding:38px 0 10px;}
+  .route-line{
+    position:absolute;
+    top:64px; left:0; right:0;
+    height:4px;
+    background-image:repeating-linear-gradient(90deg, var(--sign-yellow) 0 22px, transparent 22px 42px);
+    z-index:0;
+  }
+  .route-stops{
+    position:relative;
+    z-index:1;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+  .stop{display:flex;flex-direction:column;align-items:flex-start;}
+  .mile-marker{
+    width:52px;height:52px;
+    border-radius:50%;
+    background:var(--highway);
+    border:3px solid var(--white);
+    outline:2px solid var(--highway);
+    color:var(--white);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-mono);font-weight:700;font-size:15px;
+    margin-bottom:16px;
+    box-shadow:0 2px 0 rgba(0,0,0,.15);
+  }
+  .stop .stop-label{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--highway);
+    margin-bottom:6px;
+  }
+  .stop p{font-size:15px;color:var(--ink-soft);margin:0;}
+  @media (max-width:720px){
+    .route-stops{grid-template-columns:1fr;gap:34px;}
+    .route-line{display:none;}
+  }
+
+  /* ---------- STAKEHOLDER CHIPS ---------- */
+  .chip-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;}
+  .chip{
+    font-family:var(--font-mono);
+    font-size:13px;
+    background:var(--paper-2);
+    border:1px solid var(--line-gray);
+    padding:7px 13px;
+    border-radius:20px;
+    color:var(--ink);
+  }
+
+  /* ---------- KPI ROW ---------- */
+  .kpi-row{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    margin-top:8px;
+  }
+  .kpi{
+    background:var(--highway-deep);
+    color:var(--white);
+    border-radius:8px;
+    padding:22px 18px;
+  }
+  .kpi .num{font-family:var(--font-mono);font-weight:700;font-size:clamp(22px,3vw,30px);color:var(--sign-yellow);}
+  .kpi .label{font-size:13.5px;color:#D9D6C4;margin-top:6px;}
+  @media (max-width:720px){.kpi-row{grid-template-columns:1fr;}}
+
+  /* ---------- SUSTAINABILITY / FOOTER BAND ---------- */
+  .band{
+    background:var(--paper-2);
+    border:1px dashed var(--line-gray);
+    border-radius:8px;
+    padding:26px 30px;
+  }
+
+  footer{
+    padding:30px 0 50px;
+    text-align:center;
+  }
+  footer p{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    color:var(--ink-soft);
+  }
+</style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <div class="eyebrow">ডিজিটাল রূপান্তর প্রস্তাবনা</div>
+      <h1>অফিস সরঞ্জাম ব্যবস্থাপনা পদ্ধতি</h1>
+      <p class="sub">সড়ক পরিবহন ও মহাসড়ক বিভাগের দপ্তরসমূহে সরঞ্জামের ক্রয়, বরাদ্দ ও ব্যবহারের সম্পূর্ণ জীবনচক্র রিয়েল-টাইমে ট্র্যাক করার একটি কেন্দ্রীভূত, ভূমিকা-ভিত্তিক ডিজিটাল সমাধান।</p>
+      <div class="presenter-row">
+        <div>উপস্থাপক
+          <strong>আল মাহমুদ প্রধান</strong>
+        </div>
+        <div>পদবি
+          <strong>প্রোগ্রামার</strong>
+        </div>
+        <div>প্রতিষ্ঠান
+          <strong>সড়ক পরিবহন ও মহাসড়ক বিভাগ</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="card-section">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-tag">০১</span>
+          <h2>Current Challenge &amp; Digital Opportunity</h2>
+        </div>
+        <div class="two-up">
+          <div>
+            <p style="font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;color:var(--highway);text-transform:uppercase;margin:0 0 10px;">বর্তমান চ্যালেঞ্জ</p>
+            <p style="color:var(--ink-soft);font-size:15.5px;">বর্তমানে বিভিন্ন দপ্তরে অফিস সরঞ্জাম (কম্পিউটার, আসবাবপত্র, যন্ত্রপাতি) ব্যবস্থাপনা হয় কাগজ-নির্ভর রেজিস্টার ও বিচ্ছিন্ন এক্সেল শীটের মাধ্যমে। ফলে সরঞ্জামের প্রকৃত অবস্থান, ব্যবহারযোগ্যতা ও রক্ষণাবেক্ষণের তথ্য যাচাই করা কঠিন হয়ে পড়ে, যা সময়ক্ষেপণ এবং জবাবদিহিতার ঘাটতি তৈরি করে।</p>
+          </div>
+          <div>
+            <p style="font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;color:var(--highway);text-transform:uppercase;margin:0 0 10px;">ডিজিটাল সম্ভাবনা</p>
+            <p style="color:var(--ink-soft);font-size:15.5px;">একটি কেন্দ্রীভূত ডিজিটাল সিস্টেম প্রতিটি সরঞ্জামের ক্রয় থেকে বরাদ্দ, ব্যবহার ও অবচয় পর্যন্ত সম্পূর্ণ জীবনচক্র রিয়েল-টাইমে ট্র্যাক করার সুযোগ তৈরি করবে, যা সিদ্ধান্ত গ্রহণ প্রক্রিয়াকে দ্রুত, স্বচ্ছ ও তথ্যনির্ভর করে তুলবে।</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card-section">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-tag">০২</span>
+          <h2>Theory of Change</h2>
+        </div>
+        <div class="sec-body">
+          <p>প্রস্তাবিত পদ্ধতিতে ভূমিকা-ভিত্তিক প্রবেশাধিকার (RBAC) নিশ্চিত করা হবে — <strong>সুপার অ্যাডমিন</strong> নীতিনির্ধারণী নিয়ন্ত্রণ রাখবেন এবং <strong>ডেটা এন্ট্রি</strong> কর্মীরা দৈনন্দিন লেনদেন নথিভুক্ত করবেন। স্টক লেনদেন লকিং ব্যবস্থা নিশ্চিত করবে যে অনুমোদিত এন্ট্রি পরবর্তীতে পরিবর্তনযোগ্য নয়, ফলে তথ্যের সত্যতা বজায় থাকবে। একটি একক ড্যাশবোর্ডের মাধ্যমে ব্যবস্থাপনা পর্যায়ে দ্রুত ও নির্ভুল সিদ্ধান্ত গ্রহণ সম্ভব হবে — যা ধীরে ধীরে স্বচ্ছতা, জবাবদিহিতা ও প্রাতিষ্ঠানিক দক্ষতা বৃদ্ধি করবে।</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card-section">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-tag">০৩</span>
+          <h2>Key Stakeholders &amp; Buy-in</h2>
+        </div>
+        <p class="sec-body" style="margin-bottom:16px;">বিভাগীয় প্রধান, অফিস সহকারী, আইটি সেল ও ভাণ্ডার শাখার সমন্বিত সম্পৃক্ততা এবং প্রশিক্ষণের মাধ্যমে ব্যবহারকারীদের আস্থা অর্জন করা হবে।</p>
+        <div class="chip-row">
+          <span class="chip">বিভাগীয় প্রধান</span>
+          <span class="chip">অফিস সহকারী</span>
+          <span class="chip">আইটি সেল</span>
+          <span class="chip">ভাণ্ডার শাখা</span>
+          <span class="chip">প্রান্তিক ব্যবহারকারী</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card-section">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-tag">০৪</span>
+          <h2>3-Month Implementation Roadmap</h2>
+        </div>
+        <div class="route">
+          <div class="route-line"></div>
+          <div class="route-stops">
+            <div class="stop">
+              <div class="mile-marker">M1</div>
+              <div class="stop-label">মাস ০১</div>
+              <p>প্রয়োজন বিশ্লেষণ, ডেটাবেজ ডিজাইন ও RBAC কাঠামো তৈরি।</p>
+            </div>
+            <div class="stop">
+              <div class="mile-marker">M2</div>
+              <div class="stop-label">মাস ০২</div>
+              <p>মূল সফটওয়্যার ডেভেলপমেন্ট, স্টক এন্ট্রি ও লকিং মডিউল বাস্তবায়ন এবং পাইলট টেস্টিং।</p>
+            </div>
+            <div class="stop">
+              <div class="mile-marker">M3</div>
+              <div class="stop-label">মাস ০৩</div>
+              <p>ব্যবহারকারী প্রশিক্ষণ, ডেটা মাইগ্রেশন, সার্ভার হোস্টিং ও পর্যায়ক্রমে পূর্ণাঙ্গ চালুকরণ।</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card-section">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-tag">০৫</span>
+          <h2>Success Indicators (KPIs)</h2>
+        </div>
+        <p class="sec-body" style="margin-bottom:18px;">সরঞ্জাম ট্র্যাকিং নির্ভুলতা, রিপোর্ট তৈরির সময়, মাসিক অডিট গ্যাপ এবং ব্যবহারকারী সন্তুষ্টি — এই চারটি সূচক নিয়মিত পর্যবেক্ষণ করা হবে।</p>
+        <div class="kpi-row">
+          <div class="kpi">
+            <div class="num">৯৫%+</div>
+            <div class="label">সরঞ্জাম ট্র্যাকিং নির্ভুলতা</div>
+          </div>
+          <div class="kpi">
+            <div class="num">৭০%↓</div>
+            <div class="label">রিপোর্ট তৈরির সময় হ্রাস</div>
+          </div>
+          <div class="kpi">
+            <div class="num">০</div>
+            <div class="label">মাসিক অডিট গ্যাপ</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card-section">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-tag">০৬</span>
+          <h2>Sustainability Strategy</h2>
+        </div>
+        <div class="band">
+          <p style="margin:0;color:var(--ink-soft);font-size:15.5px;">অভ্যন্তরীণ আইটি টিম দ্বারা রক্ষণাবেক্ষণ, নিয়মিত ব্যাকআপ এবং প্রতি বছর ব্যবহারকারী প্রশিক্ষণ পুনর্নবীকরণের মাধ্যমে দীর্ঘমেয়াদি স্থায়িত্ব নিশ্চিত করা হবে।</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p class="wrap">সড়ক পরিবহন ও মহাসড়ক বিভাগ · অফিস সরঞ্জাম ব্যবস্থাপনা পদ্ধতি — প্রস্তাবনা</p>
+  </footer>
+
+</body>
+</html>
